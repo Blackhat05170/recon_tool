@@ -1,0 +1,12 @@
+.venv/
+core/.venv/
+core/.venv_req/
+core/.tmp/
+core/.tmp_*/
+core/.wheels/
+core/__pycache__/
+core/*.spec
+core/build/
+core/dist/
+__pycache__/
+*.pyc

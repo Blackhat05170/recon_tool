@@ -1,0 +1,3 @@
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}\\core\\.venv_req\\Scripts\\python.exe"
+}
