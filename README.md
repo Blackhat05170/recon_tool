@@ -1,43 +1,55 @@
 # Black Recon
 
-A modular Python OSINT / recon CLI tool for portfolio use.
+Black Recon is a modular public-OSINT framework with four layers:
 
-## Current Features
+- a CLI analyzer
+- an AI recon planning agent
+- an autonomous one-click recon pipeline
+- a web dashboard backed by plugins
 
-- Username to public profile links
-- Domain to IP resolution
-- HTTP headers lookup
-- Basic port scanning
-- Domain WHOIS lookup
-- Passive subdomain lookup
-- IP geolocation and ASN lookup
-- URL hostname extraction and recon
-- Basic phone number parsing and country hinting
+## Core Capabilities
 
-## Project Structure
+- Domain enrichment:
+  WHOIS, DNS records, certificate transparency, passive subdomains, headers, resolution
+- IP enrichment:
+  ASN, ISP, reverse DNS, approximate geolocation, common-port visibility
+- URL enrichment:
+  hostname extraction, headers, linked IP enrichment
+- Username intelligence:
+  safe username expansion, public profile checks, public profile media enrichment, safe avatar similarity, graph mapping
+- Phone metadata:
+  normalization and public numbering hints only
+- Output:
+  structured JSON, confidence levels, evidence, graph JSON, Graphviz DOT
+
+## Architecture
 
 ```text
 black_recon/
 |-- black_recon.py
-|-- recon.py
 |-- core/
+|   |-- engine.py
+|   |-- planner.py
 |   |-- main.py
-|   |-- input_detector.py
-|   |-- ip_resolver.py
-|   |-- ip_lookup.py
-|   |-- headers.py
-|   |-- port_scanner.py
-|   |-- username_lookup.py
-|   |-- whois_lookup.py
-|   |-- subdomain_lookup.py
-|   |-- phone_lookup.py
-|   `-- url_utils.py
+|   |-- result_utils.py
+|   `-- ...
+|-- plugins/
+|   |-- dns/
+|   |-- domain/
+|   |-- ip/
+|   |-- phone/
+|   |-- url/
+|   `-- username/
+|-- web/
+|   |-- app.py
+|   |-- run.py
+|   `-- static/
 |-- pyproject.toml
 |-- requirements.txt
 `-- README.md
 ```
 
-## Installation
+## Install
 
 ```bash
 git clone https://github.com/your-username/black_recon.git
@@ -59,70 +71,106 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-## CLI Usage
+## CLI
 
-Quick start from the project root:
+Run analysis:
 
 ```bash
 python black_recon.py google.com
-python black_recon.py https://httpbin.org/get
-python black_recon.py 8.8.8.8
-python black_recon.py whitehat05170
-python black_recon.py +201001234567
+python black_recon.py --json 8.8.8.8
+python black_recon.py --json whitehat05170
 ```
 
-You can also run it as a module:
+Run autonomous mode:
 
 ```bash
-python -m core google.com
+python black_recon.py --autonomous google.com
+python black_recon.py --autonomous --json whitehat05170
 ```
 
-To install a terminal command locally:
+Run planning mode:
+
+```bash
+python black_recon.py --plan google.com
+python black_recon.py --plan --autonomous google.com
+```
+
+Install as a terminal command:
 
 ```bash
 pip install -e .
+black_recon --json google.com
 ```
 
-After that you can use:
+## Web Dashboard
+
+Start the dashboard:
 
 ```bash
-black_recon google.com
-black_recon --help
+uvicorn web.app:app --reload
 ```
 
-## Build Windows EXE
-
-Install PyInstaller:
-
-```bash
-pip install pyinstaller
-```
-
-Then build:
-
-```bash
-pyinstaller --onefile black_recon.py --name black_recon
-```
-
-The executable will be created inside:
+Then open:
 
 ```text
-dist/black_recon.exe
+http://127.0.0.1:8000
 ```
 
-## GitHub Upload
+API endpoints:
 
-```bash
-git init
-git add .
-git commit -m "Initial black recon"
-git branch -M main
-git remote add origin https://github.com/your-username/black_recon.git
-git push -u origin main
+```text
+GET /api/recon?query=google.com
+GET /api/plan?query=google.com
+GET /api/plan?query=google.com&autonomous=true
+GET /api/autonomous?query=google.com
 ```
 
-## Notes
+Dashboard highlights:
 
-- This project is designed for legal OSINT and public recon only.
-- Do not use it against targets you do not own or have permission to test.
-- Some network-based features depend on internet access and target behavior.
+- interactive profile cards
+- public image preview modal
+- confidence-scored details panel
+- safe avatar similarity percentages for public images only
+
+## Output Model
+
+Every analysis returns:
+
+```json
+{
+  "entity": "",
+  "type": "",
+  "results": [],
+  "graph": {},
+  "enrichment": {},
+  "summary": ""
+}
+```
+
+Each result includes:
+
+- `source`
+- `url`
+- `evidence`
+- `confidence_score`
+- `confidence_level`
+- `explanation`
+- `limitations`
+- `profile`
+- `media`
+
+The report also includes:
+
+- `media.profile_images`
+- `media.public_profiles`
+- `cards`
+- `avatar_comparisons`
+
+## Safety
+
+- Public data only
+- No login bypass
+- No password guessing
+- No private account access
+- No identity certainty claims without strong public proof
+- No phone-to-identity linking

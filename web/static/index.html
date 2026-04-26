@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>black_recon</title>
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body>
+    <div class="scanline"></div>
+    <main class="app-shell">
+      <section class="sidebar">
+        <div class="brand-block">
+          <p class="eyebrow">AUTONOMOUS OSINT FRAMEWORK</p>
+          <h1>black_recon</h1>
+          <p class="brand-copy">Public intelligence. Structured correlation. Zero intrusion.</p>
+        </div>
+
+        <form id="query-form" class="query-panel">
+          <label class="panel-label" for="query-input">Target</label>
+          <input id="query-input" name="query" type="text" placeholder="domain, url, ip, username, phone">
+
+          <div class="mode-toggle" id="mode-toggle" role="tablist" aria-label="Recon mode">
+            <button type="button" class="mode-button active" data-mode="manual">Manual Recon</button>
+            <button type="button" class="mode-button" data-mode="autonomous">Autonomous Recon</button>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="primary-action">Launch</button>
+            <button type="button" id="plan-button">Plan Only</button>
+          </div>
+
+          <div class="export-grid">
+            <button type="button" id="export-json">Export JSON</button>
+            <button type="button" id="export-csv">Export CSV</button>
+            <button type="button" id="export-dot">Export DOT</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="center-stage">
+        <section class="panel panel-stream">
+          <header>
+            <h2>Execution Stream</h2>
+            <p id="summary-text">No analysis yet.</p>
+          </header>
+          <div class="progress-shell">
+            <div id="progress-bar" class="progress-bar"></div>
+          </div>
+          <div id="stream-list" class="stream-list"></div>
+        </section>
+
+        <section class="panel panel-results">
+          <header>
+            <h2>Evidence Cards</h2>
+            <p id="results-caption">Confidence-scored findings will appear here.</p>
+          </header>
+          <div id="results-list" class="results-list"></div>
+          <div id="card-details" class="card-details">Select a profile card to inspect its public details.</div>
+        </section>
+      </section>
+
+      <section class="graph-column">
+        <section class="panel panel-graph">
+          <header>
+            <h2>Relationship Graph</h2>
+            <p>Drag nodes. Scroll to zoom. Click for details.</p>
+          </header>
+          <div id="graph-stage" class="graph-stage">
+            <svg id="graph-svg" viewBox="0 0 840 560">
+              <g id="graph-viewport"></g>
+            </svg>
+          </div>
+          <div id="graph-details" class="graph-details">Node details will appear here.</div>
+        </section>
+      </section>
+    </main>
+
+    <div id="image-modal" class="image-modal hidden" role="dialog" aria-modal="true" aria-label="Public profile image preview">
+      <button id="image-modal-close" class="image-modal-close" type="button">Close</button>
+      <div class="image-modal-body">
+        <img id="image-modal-img" src="" alt="Public profile preview">
+        <p id="image-modal-caption"></p>
+      </div>
+    </div>
+    <script src="/static/app.js"></script>
+  </body>
+  </html>

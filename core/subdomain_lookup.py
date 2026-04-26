@@ -2,6 +2,11 @@ import json
 
 import requests
 
+try:
+    from .request_utils import rate_limited_get
+except ImportError:
+    from request_utils import rate_limited_get
+
 
 def find_subdomains(domain):
     request_headers = {
@@ -9,11 +14,7 @@ def find_subdomains(domain):
     }
 
     try:
-        response = requests.get(
-            f"https://crt.sh/?q=%.{domain}&output=json",
-            timeout=10,
-            headers=request_headers,
-        )
+        response = rate_limited_get(f"https://crt.sh/?q=%.{domain}&output=json", timeout=10, headers=request_headers)
 
         if response.status_code != 200:
             return []

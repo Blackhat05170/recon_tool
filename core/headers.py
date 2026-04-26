@@ -1,5 +1,10 @@
 import requests
 
+try:
+    from .request_utils import rate_limited_get
+except ImportError:
+    from request_utils import rate_limited_get
+
 
 def fetch_http_headers(target):
     request_headers = {
@@ -15,11 +20,7 @@ def fetch_http_headers(target):
 
     for url in candidate_urls:
         try:
-            response = requests.get(
-                url,
-                timeout=5,
-                headers=request_headers,
-            )
+            response = rate_limited_get(url, timeout=5, headers=request_headers)
             headers = {}
 
             for key, value in response.headers.items():

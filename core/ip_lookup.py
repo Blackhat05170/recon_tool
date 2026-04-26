@@ -1,5 +1,10 @@
 import requests
 
+try:
+    from .request_utils import rate_limited_get
+except ImportError:
+    from request_utils import rate_limited_get
+
 
 def get_ip_geolocation(ip_address):
     request_headers = {
@@ -7,11 +12,7 @@ def get_ip_geolocation(ip_address):
     }
 
     try:
-        response = requests.get(
-            f"https://ipwho.is/{ip_address}",
-            timeout=8,
-            headers=request_headers,
-        )
+        response = rate_limited_get(f"https://ipwho.is/{ip_address}", timeout=8, headers=request_headers)
         data = response.json()
 
         if not data.get("success", False):

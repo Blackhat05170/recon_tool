@@ -9,11 +9,15 @@ description = "Modular OSINT and recon CLI tool built with Python"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
+  "fastapi",
+  "Pillow",
   "requests",
+  "uvicorn",
 ]
 
 [project.scripts]
 black_recon = "core.main:main"
+black_recon_dashboard = "web.run:main"
 
-[tool.setuptools]
-packages = ["core"]
+[tool.setuptools.packages.find]
+include = ["core*", "plugins*", "web*"]
