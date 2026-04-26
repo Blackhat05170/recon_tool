@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "black_recon"
+version = "0.1.0"
+description = "Modular OSINT and recon CLI tool built with Python"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "requests",
+]
+
+[project.scripts]
+black_recon = "core.main:main"
+
+[tool.setuptools]
+packages = ["core"]

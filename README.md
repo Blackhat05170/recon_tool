@@ -1,4 +1,4 @@
-# Recon Tool
+# Black Recon
 
 A modular Python OSINT / recon CLI tool for portfolio use.
 
@@ -17,28 +17,31 @@ A modular Python OSINT / recon CLI tool for portfolio use.
 ## Project Structure
 
 ```text
-recon_tool/
-├── core/
-│   ├── main.py
-│   ├── input_detector.py
-│   ├── ip_resolver.py
-│   ├── ip_lookup.py
-│   ├── headers.py
-│   ├── port_scanner.py
-│   ├── username_lookup.py
-│   ├── whois_lookup.py
-│   ├── subdomain_lookup.py
-│   ├── phone_lookup.py
-│   └── url_utils.py
-├── requirements.txt
-└── README.md
+black_recon/
+|-- black_recon.py
+|-- recon.py
+|-- core/
+|   |-- main.py
+|   |-- input_detector.py
+|   |-- ip_resolver.py
+|   |-- ip_lookup.py
+|   |-- headers.py
+|   |-- port_scanner.py
+|   |-- username_lookup.py
+|   |-- whois_lookup.py
+|   |-- subdomain_lookup.py
+|   |-- phone_lookup.py
+|   `-- url_utils.py
+|-- pyproject.toml
+|-- requirements.txt
+`-- README.md
 ```
 
 ## Installation
 
 ```bash
-git clone https://github.com/your-username/recon_tool.git
-cd recon_tool
+git clone https://github.com/your-username/black_recon.git
+cd black_recon
 python -m venv .venv
 ```
 
@@ -56,22 +59,35 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-## Usage
+## CLI Usage
 
-Run from inside the `core` folder:
+Quick start from the project root:
 
 ```bash
-python main.py google.com
-python main.py https://httpbin.org/get
-python main.py 8.8.8.8
-python main.py whitehat05170
-python main.py +201001234567
+python black_recon.py google.com
+python black_recon.py https://httpbin.org/get
+python black_recon.py 8.8.8.8
+python black_recon.py whitehat05170
+python black_recon.py +201001234567
 ```
 
-You can also show help:
+You can also run it as a module:
 
 ```bash
-python main.py --help
+python -m core google.com
+```
+
+To install a terminal command locally:
+
+```bash
+pip install -e .
+```
+
+After that you can use:
+
+```bash
+black_recon google.com
+black_recon --help
 ```
 
 ## Build Windows EXE
@@ -85,14 +101,13 @@ pip install pyinstaller
 Then build:
 
 ```bash
-cd core
-pyinstaller --onefile main.py --name recon-tool
+pyinstaller --onefile black_recon.py --name black_recon
 ```
 
 The executable will be created inside:
 
 ```text
-core/dist/recon-tool.exe
+dist/black_recon.exe
 ```
 
 ## GitHub Upload
@@ -100,9 +115,9 @@ core/dist/recon-tool.exe
 ```bash
 git init
 git add .
-git commit -m "Initial recon tool"
+git commit -m "Initial black recon"
 git branch -M main
-git remote add origin https://github.com/your-username/recon_tool.git
+git remote add origin https://github.com/your-username/black_recon.git
 git push -u origin main
 ```
 

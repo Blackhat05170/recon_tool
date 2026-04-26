@@ -1,16 +1,28 @@
 import argparse
 import socket
 
-from ip_resolver import resolve_domain_to_ip
-from headers import fetch_http_headers
-from port_scanner import scan_ports
-from input_detector import detect_target_type
-from username_lookup import lookup_username
-from ip_lookup import get_ip_geolocation
-from subdomain_lookup import find_subdomains
-from url_utils import extract_hostname
-from whois_lookup import lookup_whois
-from phone_lookup import analyze_phone_number
+try:
+    from .ip_resolver import resolve_domain_to_ip
+    from .headers import fetch_http_headers
+    from .port_scanner import scan_ports
+    from .input_detector import detect_target_type
+    from .username_lookup import lookup_username
+    from .ip_lookup import get_ip_geolocation
+    from .subdomain_lookup import find_subdomains
+    from .url_utils import extract_hostname
+    from .whois_lookup import lookup_whois
+    from .phone_lookup import analyze_phone_number
+except ImportError:
+    from ip_resolver import resolve_domain_to_ip
+    from headers import fetch_http_headers
+    from port_scanner import scan_ports
+    from input_detector import detect_target_type
+    from username_lookup import lookup_username
+    from ip_lookup import get_ip_geolocation
+    from subdomain_lookup import find_subdomains
+    from url_utils import extract_hostname
+    from whois_lookup import lookup_whois
+    from phone_lookup import analyze_phone_number
 
 
 COMMON_PORTS = [21, 22, 23, 25, 53, 80, 110, 135, 139, 143, 443, 445, 3306, 3389]
@@ -196,7 +208,7 @@ def run_target(target):
 
 def build_parser():
     parser = argparse.ArgumentParser(
-        description="Recon Tool CLI for domain, URL, IP, username, and phone analysis."
+        description="Black Recon CLI for domain, URL, IP, username, and phone analysis."
     )
     parser.add_argument(
         "target",
@@ -206,9 +218,9 @@ def build_parser():
     return parser
 
 
-def main():
+def main(argv=None):
     parser = build_parser()
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     if not args.target:
         parser.print_help()
