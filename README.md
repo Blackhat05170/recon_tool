@@ -52,7 +52,7 @@ black_recon/
 ## Install
 
 ```bash
-git clone https://github.com/your-username/black_recon.git
+git clone https://github.com/Blackhat05170/black_recon.git
 cd black_recon
 python -m venv .venv
 ```
