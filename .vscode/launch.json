@@ -1,0 +1,48 @@
+{
+  "version": "0.2.0",
+  "inputs": [
+    {
+      "id": "blackReconTarget",
+      "type": "promptString",
+      "description": "Target to analyze",
+      "default": "google.com"
+    }
+  ],
+  "configurations": [
+    {
+      "name": "black_recon: run target",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/black_recon.py",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "args": [
+        "${input:blackReconTarget}"
+      ]
+    },
+    {
+      "name": "black_recon: autonomous target",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/black_recon.py",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "args": [
+        "--autonomous",
+        "${input:blackReconTarget}"
+      ]
+    },
+    {
+      "name": "black_recon: plan target",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/black_recon.py",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "args": [
+        "--plan",
+        "${input:blackReconTarget}"
+      ]
+    }
+  ]
+}

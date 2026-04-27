@@ -1,4 +1,7 @@
-from .input_detector import detect_target_type
+try:
+    from .input_detector import detect_target_type
+except ImportError:
+    from input_detector import detect_target_type
 
 
 def build_recon_plan(target, autonomous=True):

@@ -1,0 +1,51 @@
+{
+  "version": "2.0.0",
+  "inputs": [
+    {
+      "id": "blackReconTaskTarget",
+      "type": "promptString",
+      "description": "Target to analyze",
+      "default": "google.com"
+    }
+  ],
+  "tasks": [
+    {
+      "label": "black_recon: run",
+      "type": "shell",
+      "command": ".\\run_black_recon.bat",
+      "args": [
+        "${input:blackReconTaskTarget}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "black_recon: autonomous",
+      "type": "shell",
+      "command": ".\\run_black_recon.bat",
+      "args": [
+        "--autonomous",
+        "${input:blackReconTaskTarget}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "black_recon: plan",
+      "type": "shell",
+      "command": ".\\run_black_recon.bat",
+      "args": [
+        "--plan",
+        "${input:blackReconTaskTarget}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    }
+  ]
+}

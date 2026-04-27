@@ -1,7 +1,6 @@
 import asyncio
 import json
 
-from .avatar_similarity import compare_public_image_set
 from plugins.dns import DNSPlugin
 from plugins.domain import DomainPlugin
 from plugins.ip import IPPlugin
@@ -10,9 +9,16 @@ from plugins.phone import PhonePlugin
 from plugins.url import URLPlugin
 from plugins.username import UsernamePlugin
 
-from .input_detector import detect_target_type
-from .planner import build_recon_plan
-from .result_utils import build_report, to_dot_graph
+try:
+    from .avatar_similarity import compare_public_image_set
+    from .input_detector import detect_target_type
+    from .planner import build_recon_plan
+    from .result_utils import build_report, to_dot_graph
+except ImportError:
+    from avatar_similarity import compare_public_image_set
+    from input_detector import detect_target_type
+    from planner import build_recon_plan
+    from result_utils import build_report, to_dot_graph
 
 
 def build_plugin_manager():
