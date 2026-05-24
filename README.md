@@ -78,14 +78,14 @@ Run analysis:
 ```bash
 python black_recon.py google.com
 python black_recon.py --json 8.8.8.8
-python black_recon.py --json whitehat05170
+python black_recon.py --json blackhat05170
 ```
 
 Run autonomous mode:
 
 ```bash
 python black_recon.py --autonomous google.com
-python black_recon.py --autonomous --json whitehat05170
+python black_recon.py --autonomous --json blackhat05170
 ```
 
 Run planning mode:
